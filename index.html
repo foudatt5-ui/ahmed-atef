@@ -1,223 +1,238 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>منصة الأستاذ أحمد عاطف فودة</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-white-32.png?v=6">
+  <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-white-192.png?v=6">
+  <link rel="icon" type="image/png" sizes="512x512" href="./app-icon-white-512.png?v=6">
+  <link rel="shortcut icon" href="./favicon-white-32.png?v=6">
+  <link rel="apple-touch-icon" sizes="512x512" href="./app-icon-white-512.png?v=6">
+  <link rel="manifest" href="./manifest.json?v=6">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="application-name" content="منصة أحمد عاطف">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="أحمد عاطف">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-    <title>منصة الأستاذ أحمد عاطف فودة</title>
-
-    <!-- Chrome tab, Android launcher and iOS using the same three real PNGs. -->
-    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-white-32.png?v=5">
-    <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-white-192.png?v=5">
-    <link rel="icon" type="image/png" sizes="512x512" href="./app-icon-white-512.png?v=5">
-    <link rel="shortcut icon" href="./favicon-white-32.png?v=5">
-    <link rel="apple-touch-icon" sizes="512x512" href="./app-icon-white-512.png?v=5">
-    <link rel="manifest" href="./manifest.json?v=5">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="أحمد عاطف">
-    <meta name="application-name" content="منصة أحمد عاطف">
-    <meta name="theme-color" content="#ffffff">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
-
-        body {
-            font-family: 'Cairo', sans-serif;
-        }
-        .hidden { display: none !important; }
-        #installHint { overflow-wrap: anywhere; }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-        }
-    </style>
+  <style>
+    :root { color-scheme: light; --navy:#14376a; --blue:#2459c4; --cyan:#0bbac8; --muted:#65758b; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; min-height:100%; }
+    body {
+      display:grid; place-items:center; min-height:100vh; min-height:100dvh;
+      background:radial-gradient(ellipse at 50% 24%,#eaf5ff 0%,#f7fbff 42%,#fff 78%);
+      font-family: Cairo, Tahoma, Arial, sans-serif; color:var(--navy); padding:24px;
+    }
+    .card {
+      width:min(100%,440px); text-align:center; background:#fff;
+      border:1px solid #e5edf7; border-radius:28px; padding:36px 26px 25px;
+      box-shadow:0 18px 65px #1d4b8f12;
+    }
+    .logo {
+      display:block; width:clamp(156px,51vw,240px); height:clamp(156px,51vw,240px);
+      object-fit:contain; margin:0 auto 18px; border-radius:26px;
+      animation:arrive .6s ease-out;
+    }
+    @keyframes arrive { from { opacity:0; transform:translateY(8px) scale(.98); } to { opacity:1; transform:none; } }
+    h1 { font-size:clamp(20px,5.2vw,25px); line-height:1.6; margin:0 0 8px; font-weight:800; }
+    .status { font-size:14px; margin:0 0 28px; color:var(--muted); line-height:1.8; min-height:26px; }
+    .progressInfo { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; color:var(--muted); font-weight:700; }
+    #counterText { color:var(--blue); font-size:21px; line-height:1; font-variant-numeric:tabular-nums; }
+    .track { height:12px; background:#e9f0fb; border-radius:999px; overflow:hidden; direction:ltr; }
+    #progressBar {
+      width:1%; height:100%; border-radius:999px; position:relative;
+      background:linear-gradient(90deg,var(--blue),var(--cyan)); transition:width .06s linear;
+    }
+    #progressBar::after {
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(100deg,transparent 0%,#ffffff60 50%,transparent 100%);
+      transform:translateX(-100%); animation:shine 1.25s linear infinite;
+    }
+    @keyframes shine { 100% { transform:translateX(100%); } }
+    .actions { display:grid; gap:10px; margin-top:25px; }
+    button, .enter {
+      font:inherit; font-weight:700; border:0; padding:12px 14px;
+      border-radius:12px; min-height:46px; cursor:pointer; text-decoration:none;
+    }
+    .enter { background:var(--blue); color:#fff; display:block; }
+    #installPlatform { color:var(--navy); border:1px solid #dce7f5; background:#f5f9ff; }
+    #installPlatform:hover { background:#eaf2ff; }
+    #installPlatform:disabled { opacity:.6; cursor:wait; }
+    #installHint { color:var(--muted); font-size:13px; line-height:1.85; margin:1px 0 0; }
+    [hidden] { display:none !important; }
+    :focus-visible { outline:3px solid #59c9e8; outline-offset:3px; }
+    @media(prefers-reduced-motion:reduce) {
+      *, *::before, *::after { animation:none !important; transition:none !important; }
+    }
+  </style>
 </head>
+<body>
+  <main class="card" aria-labelledby="loaderTitle">
+    <img class="logo" id="logo" src="./app-icon-white-512.png?v=6"
+         alt="شعار منصة الأستاذ أحمد عاطف فودة" width="240" height="240"
+         fetchpriority="high">
 
-<body class="bg-white min-h-screen flex justify-center items-center overflow-y-auto m-0 p-4">
+    <h1 id="loaderTitle">منصة الأستاذ أحمد عاطف فودة</h1>
+    <p class="status" id="loaderDescription" role="status">جاري الدخول إلى المنصة...</p>
 
-    <div class="relative bg-white border border-slate-100 shadow-2xl p-8 rounded-3xl text-center w-full max-w-md text-slate-800">
-
-        <div class="absolute -top-12 left-1/2 transform -translate-x-1/2 w-32 h-32 bg-blue-100/60 rounded-full blur-2xl"></div>
-
-        <div class="relative mb-6 flex justify-center">
-
-            <div class="w-28 h-28 rounded-2xl p-2 bg-gradient-to-tr from-blue-600 to-cyan-500 shadow-xl flex items-center justify-center animate-pulse">
-
-                <img src="./app-icon-white-512.png?v=5"
-                     alt="AT Academy Logo"
-                     class="w-full h-full object-contain rounded-xl bg-white">
-
-            </div>
-        </div>
-
-        <h1 id="loaderTitle"
-            class="text-xl font-bold mb-2 tracking-wide text-blue-900 leading-relaxed">
-            جاري الدخول لمنصة الأستاذ أحمد عاطف
-        </h1>
-
-        <p id="loaderDescription" class="text-slate-500 text-sm mb-6">
-            جاري تهيئة النظام والموارد...
-        </p>
-
-        <div class="w-full bg-slate-100 rounded-full h-4 p-0.5 overflow-hidden border border-slate-200 shadow-inner mb-4">
-
-            <div id="progressBar"
-                 class="h-full bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full transition-all duration-75 ease-linear"
-                 style="width: 10%;">
-            </div>
-
-        </div>
-
-        <div class="flex justify-between items-center text-sm font-semibold px-1">
-
-            <span class="text-slate-500">التقدم</span>
-
-            <span id="counterText" class="text-blue-600 text-lg font-bold">
-                10%
-            </span>
-
-        </div>
-
-        <!-- أزرار الدخول والتثبيت -->
-
-        <div id="launcherActions" class="hidden mt-6 space-y-3">
-
-            <a id="enterPlatform"
-               href="https://script.google.com/macros/s/AKfycby0du6vDHxHfjJknu3xwlyHPew81Rg40cNPVxhBpvS4Yi-ZzsXUd3NdkT_Ju5C1ijT4Yw/exec"
-               class="block rounded-xl bg-blue-700 text-white py-3 px-4 font-bold hover:bg-blue-800">
-
-                دخول المنصة
-
-            </a>
-
-            <button id="installPlatform"
-                    type="button"
-                    class="w-full rounded-xl border border-blue-200 bg-blue-50 py-3 px-4 text-blue-900 font-bold">
-
-                تثبيت المنصة على الجهاز
-
-            </button>
-
-            <p id="installHint"
-               class="text-sm text-slate-500 leading-relaxed">
-
-                لتثبيت أيقونة المنصة على Android، ابقَ في هذه الصفحة على Chrome واضغط تثبيت المنصة قبل الدخول.
-
-            </p>
-
-        </div>
-
+    <div class="progressInfo">
+      <span>جاري الفتح</span>
+      <span id="counterText" dir="ltr">1%</span>
+    </div>
+    <div class="track" id="progressTrack" role="progressbar" aria-label="تقدم فتح المنصة"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="1">
+      <div id="progressBar"></div>
     </div>
 
-    <script>
-        'use strict';
-        let pendingInstall = null;
-        const installButton = document.getElementById('installPlatform');
-        const installHint = document.getElementById('installHint');
-        const enterLink = document.getElementById('enterPlatform');
-        const standalone =
-            window.matchMedia('(display-mode: standalone)').matches ||
-            window.navigator.standalone === true;
-        let installed = standalone;
+    <div class="actions">
+      <button type="button" id="installPlatform">تثبيت التطبيق على الجهاز</button>
+      <p id="installHint" hidden></p>
+      <a class="enter" id="enterPlatform" hidden
+         href="https://script.google.com/macros/s/AKfycby0du6vDHxHfjJknu3xwlyHPew81Rg40cNPVxhBpvS4Yi-ZzsXUd3NdkT_Ju5C1ijT4Yw/exec">دخول المنصة</a>
+    </div>
+    <noscript>
+      <p>يلزم تشغيل JavaScript للدخول التلقائي.</p>
+      <a href="https://script.google.com/macros/s/AKfycby0du6vDHxHfjJknu3xwlyHPew81Rg40cNPVxhBpvS4Yi-ZzsXUd3NdkT_Ju5C1ijT4Yw/exec">دخول المنصة</a>
+    </noscript>
+  </main>
 
-        const manualInstallHelp =
-            'في Android: افتح هذه الصفحة في Google Chrome (ليس داخل WhatsApp)، واضغط عليها وانتظر 30 ثانية. ثم اختر «تثبيت التطبيق» من القائمة ⋮ أو اضغط زر التثبيت مجدداً. لا تثبّت من صفحة script.google.com. ' +
-            'إذا كنت تستخدم iPhone، افتحها في Safari واضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».';
+  <script>
+    'use strict';
+    const logo = document.getElementById('logo');
+    logo.addEventListener('error', function () {
+      const fallback = 'https://raw.githubusercontent.com/fouda17122-eng/ahmed-atef/main/app-icon-white-512.png';
+      if (logo.src !== fallback) logo.src = fallback;
+    }, { once: true });
 
-        // Capture the Android Chrome install event before the loader completes.
-        window.addEventListener('beforeinstallprompt', function (event) {
-            event.preventDefault();
-            pendingInstall = event;
-            if (!installed) {
-                installButton.classList.remove('hidden');
-                installHint.textContent = 'اضغط زر تثبيت المنصة لإضافة الأيقونة على الشاشة الرئيسية.';
-            }
-        });
+    const bar = document.getElementById('progressBar');
+    const track = document.getElementById('progressTrack');
+    const counter = document.getElementById('counterText');
+    const title = document.getElementById('loaderTitle');
+    const description = document.getElementById('loaderDescription');
+    const installButton = document.getElementById('installPlatform');
+    const hint = document.getElementById('installHint');
+    const enter = document.getElementById('enterPlatform');
+    const standalone = window.matchMedia('(display-mode: standalone)').matches ||
+      navigator.standalone === true;
+    // The regular URL opens the platform automatically. The install URL stays on this origin.
+    let installMode = !standalone && new URLSearchParams(location.search).get('install') === '1';
+    let installed = standalone;
+    let pendingInstall = null;
+    let redirectTimer = null;
+    let finished = false;
+    const DURATION = 3000;
 
-        installButton.addEventListener('click', async function () {
-            if (installed) return;
-            if (!pendingInstall) {
-                installHint.textContent = manualInstallHelp;
-                return;
-            }
-            const event = pendingInstall;
-            pendingInstall = null;
-            installButton.disabled = true;
-            try {
-                await event.prompt();
-                const choice = await event.userChoice;
-                if (choice && choice.outcome === 'accepted') {
-                    installHint.textContent = 'تم قبول طلب التثبيت. انتظر ظهور الأيقونة على الشاشة الرئيسية.';
-                } else {
-                    installHint.textContent = manualInstallHelp;
-                }
-            } catch (error) {
-                console.warn('تعذر عرض نافذة التثبيت:', error);
-                installHint.textContent = manualInstallHelp;
-            } finally {
-                installButton.disabled = false;
-            }
-        });
+    function showHint(message) {
+      hint.hidden = false;
+      hint.textContent = message;
+    }
 
-        window.addEventListener('appinstalled', function () {
-            installed = true;
-            pendingInstall = null;
-            installButton.classList.add('hidden');
-            installHint.textContent = 'تم تثبيت المنصة. يمكنك فتحها من أيقونتها على الشاشة الرئيسية.';
-        });
+    function openPlatform() {
+      if (installMode) return;
+      if (navigator.onLine === false) {
+        description.textContent = 'تعذر الاتصال بالإنترنت.';
+        enter.hidden = false;
+        showHint('اتصل بالإنترنت ثم اضغط دخول المنصة.');
+        return;
+      }
+      location.replace(enter.href);
+    }
 
-        // Register a same-origin worker on the real GitHub Pages website.
-        if ('serviceWorker' in navigator && window.isSecureContext) {
-            navigator.serviceWorker.register('./sw.js?v=5', { scope: './', updateViaCache: 'none' }).catch(function (error) {
-                console.warn('Service Worker registration failed:', error);
-            });
+    function enterInstallMode() {
+      installMode = true;
+      if (redirectTimer !== null) clearTimeout(redirectTimer);
+      const url = new URL(location.href);
+      url.searchParams.set('install', '1');
+      history.replaceState(null, '', url.href);
+      enter.hidden = false;
+      description.textContent = 'تثبيت المنصة على الشاشة الرئيسية';
+    }
+
+    function manualInstallHelp() {
+      showHint('على Android: افتح هذه الصفحة في Chrome واضغط قائمة ⋮ ثم «تثبيت التطبيق». انتظر على الصفحة إذا لم يظهر الخيار فوراً. على iPhone: Safari ثم مشاركة ثم «إضافة إلى الشاشة الرئيسية».');
+    }
+
+    window.addEventListener('beforeinstallprompt', function (event) {
+      event.preventDefault();
+      pendingInstall = event;
+      if (installMode && !installed) showHint('اضغط زر تثبيت التطبيق الآن لإظهار نافذة التثبيت.');
+    });
+
+    installButton.addEventListener('click', async function () {
+      if (installed) return;
+      enterInstallMode();
+      if (!pendingInstall) {
+        manualInstallHelp();
+        return;
+      }
+      const event = pendingInstall;
+      pendingInstall = null;
+      installButton.disabled = true;
+      try {
+        await event.prompt();
+        const choice = await event.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showHint('تم قبول طلب التثبيت. انتظر ظهور الأيقونة على الشاشة الرئيسية.');
+        } else {
+          manualInstallHelp();
         }
+      } catch (error) {
+        console.warn('Install prompt:', error);
+        manualInstallHelp();
+      } finally {
+        installButton.disabled = false;
+      }
+    });
 
-        function startLoader() {
-            const progressBar = document.getElementById('progressBar');
-            const counterText = document.getElementById('counterText');
-            const duration = 3000;
-            const startedAt = performance.now();
+    window.addEventListener('appinstalled', function () {
+      installed = true;
+      pendingInstall = null;
+      installButton.hidden = true;
+      showHint('تم تثبيت التطبيق. افتحه من أيقونته على الشاشة الرئيسية أو اضغط دخول المنصة.');
+    });
 
-            if (window.loaderTimer) clearInterval(window.loaderTimer);
-            window.loaderTimer = setInterval(function () {
-                const fraction = Math.min((performance.now() - startedAt) / duration, 1);
-                const progress = Math.round(10 + 90 * fraction);
-                progressBar.style.width = progress + '%';
-                counterText.textContent = progress + '%';
+    if ('serviceWorker' in navigator && window.isSecureContext) {
+      navigator.serviceWorker.register('./sw.js?v=6', { scope: './', updateViaCache: 'none' })
+        .catch(error => console.warn('Service worker:', error));
+    }
 
-                if (fraction === 1) {
-                    clearInterval(window.loaderTimer);
-                    document.getElementById('loaderTitle').textContent = 'المنصة جاهزة للدخول';
-                    document.getElementById('loaderDescription').textContent =
-                        'يمكنك فتح المنصة أو تثبيتها على جهازك.';
-                    document.getElementById('launcherActions').classList.remove('hidden');
+    if (standalone) installButton.hidden = true;
+    if (installMode) {
+      enterInstallMode();
+      manualInstallHelp();
+    }
 
-                    if (!installed && !pendingInstall) installHint.textContent = manualInstallHelp;
+    function setProgress(value) {
+      bar.style.width = value + '%';
+      counter.textContent = value + '%';
+      track.setAttribute('aria-valuenow', String(value));
+    }
 
-                    if (standalone) {
-                        installButton.classList.add('hidden');
-                        if (navigator.onLine === false) {
-                            installHint.textContent = 'المنصة تحتاج إلى اتصال بالإنترنت. اتصل بالإنترنت ثم اضغط دخول المنصة.';
-                        } else {
-                            installHint.classList.add('hidden');
-                            setTimeout(function () {
-                                window.location.href = enterLink.href;
-                            }, 300);
-                        }
-                    }
-                }
-            }, 30);
-        }
+    function completeLoading() {
+      if (finished) return;
+      finished = true;
+      setProgress(100);
+      if (installMode) {
+        description.textContent = 'المنصة جاهزة للتثبيت أو الدخول.';
+        enter.hidden = false;
+        return;
+      }
+      description.textContent = 'اكتمل التحميل، جاري فتح المنصة...';
+      redirectTimer = setTimeout(openPlatform, 250);
+    }
 
-        if (document.readyState === 'complete') startLoader();
-        else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startLoader, { once: true });
-        else startLoader();
-    </script>
-
+    setProgress(1);
+    const startedAt = performance.now();
+    function tick(now) {
+      const fraction = Math.min(1, Math.max(0, (now - startedAt) / DURATION));
+      setProgress(Math.min(100, 1 + Math.floor(99 * fraction)));
+      if (fraction < 1) requestAnimationFrame(tick);
+      else completeLoading();
+    }
+    requestAnimationFrame(tick);
+  </script>
 </body>
 </html>
