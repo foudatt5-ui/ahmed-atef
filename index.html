@@ -16,6 +16,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="أحمد عاطف">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root { color-scheme: light; --navy:#14376a; --blue:#2459c4; --cyan:#0bbac8; --muted:#65758b; }
@@ -24,24 +27,24 @@
     body {
       display:grid; place-items:center; min-height:100vh; min-height:100dvh;
       background:radial-gradient(ellipse at 50% 24%,#eaf5ff 0%,#f7fbff 42%,#fff 78%);
-      font-family: Cairo, Tahoma, Arial, sans-serif; color:var(--navy); padding:24px;
+      font-family: 'Cairo', Tahoma, Arial, sans-serif; color:var(--navy); padding:16px;
     }
     .card {
-      width:min(100%,440px); text-align:center; background:#fff;
-      border:1px solid #e5edf7; border-radius:28px; padding:36px 26px 25px;
+      width:min(100%,320px); text-align:center; background:#fff;
+      border:1px solid #e5edf7; border-radius:21px; padding:21px 19px 18px;
       box-shadow:0 18px 65px #1d4b8f12;
     }
     .logo {
-      display:block; width:clamp(156px,51vw,240px); height:clamp(156px,51vw,240px);
-      object-fit:contain; margin:0 auto 18px; border-radius:26px;
+      display:block; width:clamp(108px,36vw,148px); height:clamp(108px,36vw,148px);
+      object-fit:contain; margin:0 auto 9px; border-radius:18px;
       animation:arrive .6s ease-out;
     }
     @keyframes arrive { from { opacity:0; transform:translateY(8px) scale(.98); } to { opacity:1; transform:none; } }
-    h1 { font-size:clamp(20px,5.2vw,25px); line-height:1.6; margin:0 0 8px; font-weight:800; }
-    .status { font-size:14px; margin:0 0 28px; color:var(--muted); line-height:1.8; min-height:26px; }
-    .progressInfo { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; color:var(--muted); font-weight:700; }
-    #counterText { color:var(--blue); font-size:21px; line-height:1; font-variant-numeric:tabular-nums; }
-    .track { height:12px; background:#e9f0fb; border-radius:999px; overflow:hidden; direction:ltr; }
+    h1 { font-size:clamp(16px,4.7vw,18px); line-height:1.65; margin:0 0 15px; font-weight:800; }
+    .status { font-size:12px; margin:0 0 13px; color:var(--muted); line-height:1.7; }
+    .progressInfo { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:12px; color:var(--muted); font-weight:700; }
+    #counterText { color:var(--blue); font-size:17px; line-height:1.2; font-variant-numeric:tabular-nums; }
+    .track { height:9px; background:#e9f0fb; border-radius:999px; overflow:hidden; direction:ltr; }
     #progressBar {
       width:1%; height:100%; border-radius:999px; position:relative;
       background:linear-gradient(90deg,var(--blue),var(--cyan)); transition:width .06s linear;
@@ -52,10 +55,10 @@
       transform:translateX(-100%); animation:shine 1.25s linear infinite;
     }
     @keyframes shine { 100% { transform:translateX(100%); } }
-    .actions { display:grid; gap:10px; margin-top:25px; }
+    .actions { display:grid; gap:7px; margin-top:14px; }
     button, .enter {
-      font:inherit; font-weight:700; border:0; padding:12px 14px;
-      border-radius:12px; min-height:46px; cursor:pointer; text-decoration:none;
+      font:inherit; font-size:12px; font-weight:700; border:0; padding:9px 11px;
+      border-radius:10px; min-height:38px; cursor:pointer; text-decoration:none;
     }
     .enter { background:var(--blue); color:#fff; display:block; }
     #installPlatform { color:var(--navy); border:1px solid #dce7f5; background:#f5f9ff; }
@@ -72,14 +75,14 @@
 <body>
   <main class="card" aria-labelledby="loaderTitle">
     <img class="logo" id="logo" src="./app-icon-white-512.png?v=6"
-         alt="شعار منصة الأستاذ أحمد عاطف فودة" width="240" height="240"
+         alt="شعار منصة الأستاذ أحمد عاطف فودة" width="148" height="148"
          fetchpriority="high">
 
     <h1 id="loaderTitle">منصة الأستاذ أحمد عاطف فودة</h1>
-    <p class="status" id="loaderDescription" role="status">جاري الدخول إلى المنصة...</p>
+    <p class="status" id="loaderDescription" role="status" hidden></p>
 
     <div class="progressInfo">
-      <span>جاري الفتح</span>
+      <span>التحميل</span>
       <span id="counterText" dir="ltr">1%</span>
     </div>
     <div class="track" id="progressTrack" role="progressbar" aria-label="تقدم فتح المنصة"
@@ -133,6 +136,7 @@
     function openPlatform() {
       if (installMode) return;
       if (navigator.onLine === false) {
+        description.hidden = false;
         description.textContent = 'تعذر الاتصال بالإنترنت.';
         enter.hidden = false;
         showHint('اتصل بالإنترنت ثم اضغط دخول المنصة.');
@@ -148,6 +152,7 @@
       url.searchParams.set('install', '1');
       history.replaceState(null, '', url.href);
       enter.hidden = false;
+      description.hidden = false;
       description.textContent = 'تثبيت المنصة على الشاشة الرئيسية';
     }
 
@@ -216,11 +221,12 @@
       finished = true;
       setProgress(100);
       if (installMode) {
+        description.hidden = false;
         description.textContent = 'المنصة جاهزة للتثبيت أو الدخول.';
         enter.hidden = false;
         return;
       }
-      description.textContent = 'اكتمل التحميل، جاري فتح المنصة...';
+      description.hidden = true;
       redirectTimer = setTimeout(openPlatform, 250);
     }
 
